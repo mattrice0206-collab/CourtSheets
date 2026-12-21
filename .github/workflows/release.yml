@@ -14,6 +14,10 @@ jobs:
           python-version: "3.12"
       - run: pip install pyinstaller pillow
       - run: pyinstaller --onefile --windowed --name CourtSheet --icon assets/icon.ico --add-data "assets;assets" courtsheet.py
-      - run: gh release upload "${{ github.event.release.tag_name }}" dist/CourtSheet.exe --clobber
+      - run: choco install innosetup --version=6.3.3 --allow-downgrade -y
+      - run: |
+          $version = "${{ github.event.release.tag_name }}".TrimStart("v")
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" installer.iss
+      - run: gh release upload "${{ github.event.release.tag_name }}" dist/CourtSheetSetup.exe --clobber
         env:
           GH_TOKEN: ${{ github.token }}
