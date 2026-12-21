@@ -1,4 +1,4 @@
-<img src="assets/banner.png" alt="CourtSheet" width="100%">
+<img src="banner.png" alt="CourtSheet" width="100%">
 
 <p align="center">A live basketball spotting sheet for broadcasters.<br><em>A Matthew Rice Productions Product</em></p>
 
