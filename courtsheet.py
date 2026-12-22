@@ -8,7 +8,7 @@ BASE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 CONFIG = os.path.join(os.getenv("APPDATA") or os.path.expanduser("~"), "courtsheet.txt")
 NAMES = os.path.splitext(CONFIG)[0] + "_names.json"
 XS = [0, 52, 103, 256, 647] + [647 + 102 * i for i in range(1, 11)]
-HEADS = ["2PTA", "2PTM", "3PTA", "3PTM", "ASTS", "REB", "TO", "FTA", "FTM", "FOULS"]
+HEADS = ["PTS", "2PTA", "2PTM", "3PTA", "3PTM", "ASTS", "REB", "FTA", "FTM", "FOULS"]
 
 def asset(name):
     return os.path.join(BASE, "assets", name)
@@ -16,8 +16,8 @@ def asset(name):
 def stat_values(s):
     g = lambda k: s.get(k, 0)
     # The file's fg totals include threes, so subtract them to get twos.
-    return [g("fga") - g("tpa"), g("fgm") - g("tpm"), g("tpa"), g("tpm"),
-            g("ast"), g("reb"), g("to"), g("fta"), g("ftm"), g("pf")]
+    return [g("pts"), g("fga") - g("tpa"), g("fgm") - g("tpm"), g("tpa"), g("tpm"),
+            g("ast"), g("reb"), g("fta"), g("ftm"), g("pf")]
 
 def players(team, on_court):
     found = [p for p in team.get("players", []) if bool(p.get("isOnCourt")) == on_court]
